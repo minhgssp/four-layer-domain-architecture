@@ -4,7 +4,7 @@
 
 **Từ Tri thức ngữ nghĩa đến Hành vi có kiểm soát cho phần mềm và tác nhân trí tuệ nhân tạo**
 
-Kho lưu trữ công khai này phát hành trọn bộ chuyên khảo học thuật **Khung Kiến Trúc Miền Tứ Tầng** *(phiên bản 1.0, hơn 12.400 từ, viết bằng tiếng Việt chuẩn mực không viết tắt)* cùng bộ công cụ kiểm định đặc tả miền tự động bằng Python không cần phụ thuộc ngoài.
+Kho lưu trữ công khai này phát hành trọn bộ chuyên khảo học thuật **Khung Kiến Trúc Miền Tứ Tầng** *(phiên bản 1.1, hơn 14.300 từ, viết bằng tiếng Việt chuẩn mực không viết tắt, kèm 24 tài liệu tham khảo gốc)* cùng bộ công cụ kiểm định đặc tả miền tự động bằng Python không cần phụ thuộc ngoài.
 
 ---
 
@@ -28,8 +28,8 @@ Tri thức ngữ nghĩa  ──▶  Hệ khái niệm chuẩn  ──▶  Đồ 
 
 ## Cấu trúc kho tài liệu
 
-- **[`KHUNG_KIEN_TRUC_MIEN_TU_TANG_CHUYEN_KHAO_HOAN_CHINH.md`](KHUNG_KIEN_TRUC_MIEN_TU_TANG_CHUYEN_KHAO_HOAN_CHINH.md)** — Toàn văn cuốn chuyên khảo gồm Lời mở đầu, 5 Chương *(Bốn tầng kiến trúc và ranh giới thế giới mở – đóng; Chuẩn hóa dần theo độ chín và kiến trúc hai mặt; Đồ thị hai chiều thời gian và hàng rào logic cho tác nhân trí tuệ nhân tạo; Quy trình sáu bước, ba quy mô áp dụng và mười hai luật bất biến; Bốn hồ sơ thực tế và năm tình huống thực hành)* và 16 Tài liệu tham khảo.
-- **[`REFERENCES.md`](REFERENCES.md)** — Danh mục 16 công trình nghiên cứu và tiêu chuẩn gốc *(gồm đường dẫn công khai tới các bài báo arXiv giai đoạn 2020–2026 và tiêu chuẩn W3C OWL 2, W3C SHACL)*.
+- **[`KHUNG_KIEN_TRUC_MIEN_TU_TANG_CHUYEN_KHAO_HOAN_CHINH.md`](KHUNG_KIEN_TRUC_MIEN_TU_TANG_CHUYEN_KHAO_HOAN_CHINH.md)** — Toàn văn cuốn chuyên khảo `v1.1` gồm Lời mở đầu, 5 Chương *(Bốn tầng kiến trúc, ranh giới thế giới mở – đóng và Phân tích chủ đề cho miền định tính; Chuẩn hóa dần theo độ chín và kiến trúc hai mặt; Đồ thị hai chiều thời gian, phân định vai trò GraphRAG và hàng rào logic cho tác nhân trí tuệ nhân tạo; Lăng kính biến đổi thông tin Use Case – chuỗi năm yếu tố – Đầu vào/Xử lý/Đầu ra kèm phản biện, quy trình sáu bước, ba quy mô và mười hai luật bất biến; Bốn hồ sơ thực tế và năm tình huống thực hành)* và 24 Tài liệu tham khảo.
+- **[`REFERENCES.md`](REFERENCES.md)** — Danh mục 24 công trình nghiên cứu và tiêu chuẩn gốc *(gồm đường dẫn công khai tới 10 bài báo arXiv giai đoạn 2020–2026 và 2 tiêu chuẩn W3C OWL 2, W3C SHACL)*.
 - **[`tools/domain_cli.py`](tools/domain_cli.py)** — Công cụ dòng lệnh Python 3.12+ *(0 phụ thuộc ngoài)* hỗ trợ:
   - `validate`: Kiểm định cơ học 12 luật bất biến trên bản đặc tả miền Markdown.
   - `scaffold`: Khởi tạo nhanh bản đặc tả miền từ mẫu chuẩn [`tools/templates/output_template.md`](tools/templates/output_template.md).

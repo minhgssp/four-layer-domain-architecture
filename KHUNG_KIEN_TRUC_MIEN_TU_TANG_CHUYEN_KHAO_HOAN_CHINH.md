@@ -32,9 +32,9 @@ Trong bốn thập kỷ qua, giới học thuật và kỹ thuật xây dựng b
 
 Vấn đề nằm ở chỗ bốn mảnh ghép này thường phát triển tách rời nhau. Nhiều đội ngũ chỉ biết một mảnh, hoặc gom cả bốn thứ vào chung một tên gọi mơ hồ. Hậu quả lặp đi lặp lại qua hết dự án này đến dự án khác. Các bộ phận hiểu nhầm nhau mà không biết. Hệ khái niệm vẽ ra quá trừu tượng nên không ai chịu dùng. Đồ thị dữ liệu nhanh chóng bị cũ và nối sai. Hoặc ranh giới phần mềm bị cắt nhầm khiến một sửa đổi nhỏ làm hỏng dây chuyền sang mảng khác.
 
-Cuốn sách này giới thiệu **Khung Kiến trúc Miền Tứ Tầng** *(The Four-Layer Domain Architecture Framework)* nhằm kết nối bốn trường phái trên thành một hệ thống lý thuyết và thực hành thống nhất. Tên gọi "Tứ Tầng" phản ánh đúng bản chất của quá trình xây dựng hệ thống tin cậy: không nhảy cóc từ lời nói mơ hồ thẳng xuống cơ sở dữ liệu, mà đi qua bốn lớp kiến trúc tách bạch từ Tri thức ngữ nghĩa, Hệ khái niệm chuẩn, Đồ thị tri thức đến Thiết kế hướng miền.
+Cuốn sách này giới thiệu **Khung Kiến trúc Miền Tứ Tầng** *(The Four-Layer Domain Architecture Framework, phiên bản 1.1)* nhằm kết nối bốn trường phái trên thành một hệ thống lý thuyết và thực hành thống nhất. Tên gọi "Tứ Tầng" phản ánh đúng bản chất của quá trình xây dựng hệ thống tin cậy: không nhảy cóc từ lời nói mơ hồ thẳng xuống cơ sở dữ liệu, mà đi qua bốn lớp kiến trúc tách bạch từ Tri thức ngữ nghĩa, Hệ khái niệm chuẩn, Đồ thị tri thức đến Thiết kế hướng miền. Phiên bản 1.1 mở rộng thêm ba công cụ bổ trợ có điều kiện áp dụng rõ ràng, kèm phân tích phản biện thẳng thắn để người làm nghề tránh áp dụng máy móc: **Phân tích chủ đề** cho dữ liệu định tính, **kiến trúc GraphRAG** làm chỉ mục phụ trợ cho văn bản phi cấu trúc và **bộ ba Ca sử dụng, chuỗi thông tin năm yếu tố cùng Đầu vào – Xử lý – Đầu ra** cho dòng chảy dữ liệu.
 
-Toàn bộ lập luận trong sách dựa trên các công trình nghiên cứu nền tảng từ năm 1993 đến năm 2026, kết hợp với khảo sát bốn công cụ quản trị tri thức phổ biến trên thị trường *(Notion, Coda, Airtable, Fibery)* và phân tích ngược bốn hệ thống vận hành thực tế.
+Toàn bộ lập luận trong sách dựa trên các công trình nghiên cứu nền tảng từ năm 1979 đến năm 2026, kết hợp với khảo sát bốn công cụ quản trị tri thức phổ biến trên thị trường *(Notion, Coda, Airtable, Fibery)* và phân tích ngược bốn hệ thống vận hành thực tế.
 
 Cuốn sách viết cho bốn nhóm độc giả chính gồm kỹ sư phần mềm, người làm sản phẩm, kiến trúc sư hệ thống và những người đang thiết kế tác nhân trí tuệ nhân tạo. Bạn có thể đọc tuần tự từ Chương 1 đến Chương 3 để nắm chắc nền tảng khái niệm, rồi dùng Chương 4 và Chương 5 như cẩm nang đối chiếu ngay trên dự án đang làm.
 
@@ -65,6 +65,19 @@ Trong khoa học máy tính, Tom Gruber *(1993)* định nghĩa **Ontology** *(d
 Một Hệ khái niệm chuẩn thường dùng chung cho nhiều phần mềm. Nó thay đổi khá chậm vì đòi hỏi đồng thuận rộng, và gần như không chứa hành vi giao dịch kiểu trừ tiền hay phê duyệt đơn hàng.
 
 Căn bệnh kinh điển của tầng này là **quá trừu tượng nên không ai dùng**. Nhiều nhóm biến việc xây Hệ khái niệm chuẩn thành một luận án triết học với hàng trăm nhánh phân loại rắc rối. Sơ đồ nằm đẹp trong kho tài liệu, còn ngoài đời nhân viên và lập trình viên vẫn quay về làm việc trên các bảng tính tự phát.
+
+### Phân tích chủ đề, công cụ tiền bản thể học cho miền định tính và giới hạn cần biết
+
+Giữa Tầng 1 và Tầng 2 có một bài toán thực tế mà Bão sự kiện *(EventStorming)* không giải quyết trọn vẹn. Bão sự kiện rất mạnh khi mổ xẻ chuỗi hành động theo thời gian. Nhưng khi nguyên liệu đầu vào là hàng trăm cuộc phỏng vấn khách hàng, phản hồi mở hay ghi chú nghiên cứu thị trường nằm rời rạc, đội ngũ làm thế nào để chắt lọc khái niệm mà không suy diễn cảm tính?
+
+Trong nghiên cứu định tính, phương pháp nền tảng cho bài toán này là **Phân tích chủ đề** *(Thematic Analysis)* do Virginia Braun và Victoria Clarke hệ thống hóa năm 2006. Quy trình gồm sáu bước quen thuộc: đọc làm quen dữ liệu, gắn mã ban đầu cho từng đoạn dữ kiện, gom mã thành các chủ đề ứng viên, đối chiếu lại chủ đề với dữ liệu gốc, định nghĩa tên chuẩn và tổng hợp báo cáo. Khi kết hợp với mô hình ngôn ngữ lớn trong công trình thực nghiệm **DeTAILS** (*Deep Thematic Analysis with Iterative LLM Support*) của Ansh Sharma, Karen Cochrane và James Wallace *(2025, thử nghiệm cùng 18 nhà nghiên cứu định tính tại Đại học Waterloo)*, mô hình đóng vai đối tác hỗ trợ gắn mã sơ bộ và gom cụm rất nhanh trên kho văn bản lớn, trong khi con người giữ quyền phán quyết diễn giải cuối cùng.
+
+**Áp dụng Phân tích chủ đề một cách máy móc để tạo Hệ khái niệm chuẩn sẽ dẫn tới sai lệch nghiêm trọng.** Có ba rào cản lớn cần nhìn thẳng:
+1. **Chủ đề diễn giải không phải là lớp khái niệm hình thức:** Một chủ đề trong Phân tích chủ đề phản tư thường mang sắc thái cảm nhận và cố ý cho phép chồng lấn, chẳng hạn "nỗi lo phát sinh chi phí ẩn" hay "cảm giác thiếu minh bạch". Ngược lại, Hệ khái niệm chuẩn đòi hỏi phân loại rạch ròi, không chồng lấn để máy tính và lập trình viên thực thi được. Nhấc thẳng chủ đề sang làm thực thể sẽ đẻ ra một hệ khái niệm cảm tính không lập trình được.
+2. **Kém hiệu quả ở miền nghiệp vụ chuẩn hóa từ trên xuống:** Với ngân hàng, kế toán, luật pháp hay vận hành kho vận, khái niệm chuẩn đến từ văn bản quy phạm, hợp đồng và luật giao dịch chứ không đến từ phỏng vấn cảm nhận.
+3. **Nguy cơ làm phẳng các ngoại lệ đắt giá:** Chính nhóm tác giả *DeTAILS* *(2025)* cảnh báo mô hình ngôn ngữ lớn hay cắt vụn dữ liệu hoặc gộp các ngoại lệ hiếm thành nhãn chung chung, trong khi với phần mềm thì ngoại lệ hiếm lại là nơi phát sinh lỗi nặng nhất.
+
+Trong Khung Kiến trúc Miền Tứ Tầng, Phân tích chủ đề chỉ đóng vai **công cụ tùy chọn ở bước tiền bản thể học** cho các miền dữ liệu định tính *(nghiên cứu thị trường, phân khúc người dùng, tiếng nói khách hàng)*. Mọi mã và chủ đề rút ra bắt buộc phải đi qua **bộ lọc bốn phân loại gUFO** *(tách rõ đâu là Bản chất gốc, đâu là Vai trò, đâu chỉ là nhận xét tình huống)* trước khi bước vào Tầng 2.
 
 ### Tầng thứ ba, Đồ thị tri thức
 
@@ -207,18 +220,25 @@ Phân tích cấu trúc cho thấy ba nội dung mà kỹ sư đưa vào nhiều
 
 Tuy nhiên, nhồi càng nhiều tài liệu vào cửa sổ ngữ cảnh không làm tác nhân thông minh hơn. Nghiên cứu của Du và cộng sự *(2025, trích dẫn trong Tuan và Sanyal, 2026)* cho thấy một con số đáng giật mình. Ngay cả khi hệ thống tìm trúng đoạn văn bản cần thiết, chất lượng suy luận vẫn tụt từ **13,9 phần trăm đến 85 phần trăm** khi độ dài ngữ cảnh bị kéo phình quá tải. Bởi vậy, tệp ngữ cảnh đầu vào phải thật tinh giản, có giới hạn dung lượng chặt và chỉ nạp thêm tài liệu chi tiết khi đúng tác vụ yêu cầu.
 
-### Tra cứu đồ thị toàn cục và dấu mốc thời gian hai chiều chống dữ liệu cũ
+### Vai trò thật sự của GraphRAG ở Tầng 3 và lằn ranh cấm dùng làm kho giao dịch chính
 
-Để vượt qua giới hạn của tìm kiếm văn bản trên các kho dữ liệu cỡ một triệu từ, Darren Edge, Ha Trinh và cộng sự tại Viện Nghiên cứu Microsoft *(2024)* đề xuất phương pháp **GraphRAG** trong bài báo *"From Local to Global: A GraphRAG Approach to Query-Focused Summarization"*. Tìm kiếm đoạn văn theo độ tương đồng trả lời tốt câu hỏi cục bộ kiểu "điều khoản bảo hành của sản phẩm này là gì". Nhưng nó bất lực khi người dùng hỏi ở tầm tổng hợp kiểu "những rủi ro kiến trúc lặp lại qua năm mươi dự án vừa qua là gì".
+Trong hai năm 2024 và 2025, **GraphRAG** nổi lên như một hướng tiếp cận hấp dẫn để biến văn bản thành Đồ thị tri thức. Bài tổng quan dài 41 trang *"Graph Retrieval-Augmented Generation: A Survey"* của Boci Peng và các cộng sự *(2024)* hệ thống hóa kiến trúc này thành ba pha nối tiếp: lập chỉ mục dựa trên đồ thị, truy xuất dẫn đường bằng đồ thị và tạo sinh tăng cường bởi đồ thị.
 
-Nhóm tác giả giải bài toán theo bốn bước rõ ràng. Hệ thống rút trích thực thể và mối nối thành Đồ thị tri thức. Tiếp đó, thuật toán phân cụm cộng đồng phân cấp theo phương pháp Leiden gom các nhóm khái niệm từ nhỏ lên lớn. Mô hình viết sẵn bản tóm tắt cho từng cụm, rồi tổng hợp câu trả lời theo lối chia nhỏ xử lý và gộp kết quả. Thử nghiệm cho thấy độ bao phủ và sự đa dạng góc nhìn vượt xa cách tra cứu văn bản truyền thống.
+Trên thực tế triển khai, ba biến thể nổi bật giải quyết ba bài toán rất khác nhau:
 
-Nếu Microsoft giải bài toán **toàn cục**, nhóm của Preston Rasmussen và cộng sự *(2025)* trong bài báo *"Zep: A Temporal Knowledge Graph Architecture for Agent Memory"* lại đánh thẳng vào căn bệnh **dữ liệu cũ và liên kết sai**. Động cơ đồ thị **Graphiti** trong kiến trúc này dùng **mô hình dữ liệu có dấu mốc thời gian hai chiều**:
-- Mỗi mối nối giữa hai thực thể ghi rõ thời điểm sự thật bắt đầu có hiệu lực ngoài đời thực và thời điểm nó bị thay thế.
-- Khi thông tin mới mâu thuẫn với thông tin cũ, chẳng hạn khách hàng chuyển chỗ ở hay đầu việc cũ bị thay bằng kế hoạch mới, hệ thống **không xóa mối nối cũ**. Nó đóng mốc hiệu lực của cạnh cũ rồi mở cạnh mới. Trợ lý vừa trả lời đúng tình trạng hiện tại, vừa giữ trọn lịch sử thay đổi để đối chiếu.
-- Ký ức chia thành ba tầng nối hai chiều gồm tầng **Tình tiết gốc** *(lưu hội thoại và sự kiện nguyên bản)*, tầng **Ngữ nghĩa** *(lưu thực thể và dữ kiện đã rút ra kèm đường dẫn ngược về nguồn gốc)* và tầng **Cộng đồng** *(tóm tắt cấp cao)*.
+| Biến thể kiến trúc | Công trình đại diện | Cách tổ chức đồ thị | Điểm mạnh thực chất | Giới hạn lớn nhất |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phân cụm cộng đồng phân cấp** | Microsoft GraphRAG *(Edge và cộng sự, 2024)* | Rút trích thực thể và cạnh, phân cụm phân cấp theo thuật toán Leiden rồi tóm tắt từng cộng đồng | Giải xuất sắc câu hỏi tổng hợp toàn cục trên kho văn bản cỡ một triệu từ với độ bao phủ cao | Chi phí lập chỉ mục lớn và chậm khi phải xây lại cộng đồng mỗi lần dữ liệu đổi |
+| **Chỉ mục hai tầng cập nhật tăng dần** | LightRAG *(Guo và cộng sự, 2024)* | Gắn khóa hai tầng gồm tầng thực thể chi tiết và tầng chủ đề cao trên kho đồ thị kết hợp kho vectơ | Giảm mạnh chi phí vận hành và có **thuật toán cập nhật tăng dần** nạp tài liệu mới mà không phải lập chỉ mục lại từ đầu | Bản gốc chưa có cơ chế tự đóng mốc hiệu lực khi sự thật mới phủ định sự thật cũ |
+| **Đồ thị có dấu mốc thời gian hai chiều** | Zep và Graphiti *(Rasmussen và cộng sự, 2025)* | Lưu ba tầng Tình tiết gốc, Ngữ nghĩa, Cộng đồng kèm hai mốc hiệu lực thời gian trên từng cạnh | Đóng mốc hiệu lực cạnh cũ thay vì xóa; đạt 94,8 phần trăm trên bài kiểm tra truy hồi sâu *(vượt 93,4 phần trăm của MemGPT)*, tăng tới 18,5 phần trăm độ chính xác và giảm 90 phần trăm độ trễ trên *LongMemEval* | Thiết kế lược đồ thời gian và đối soát mâu thuẫn phức tạp hơn kho đồ thị tĩnh |
 
-Trên bộ kiểm thử truy hồi ký ức sâu, kiến trúc này đạt độ chính xác **94,8 phần trăm**, cao hơn mức **93,4 phần trăm** của MemGPT. Trên bộ kiểm thử trí nhớ dài hạn *LongMemEval*, độ chính xác tăng tới **18,5 phần trăm** trong khi thời gian phản hồi giảm tới **90 phần trăm**.
+Dù rất hữu ích cho việc đọc hiểu văn bản lớn, **dùng GraphRAG làm cơ sở dữ liệu lưu trữ chính cho mọi hệ thống là một sai lầm kiến trúc nghiêm trọng**. Bốn lý do dưới đây vẽ rõ lằn ranh đỏ:
+1. **Nhầm chỉ mục truy xuất xác suất với cơ sở dữ liệu giao dịch:** GraphRAG dùng mô hình ngôn ngữ lớn rút trích nút và cạnh từ văn bản thô nên tỷ lệ nhiễu, trùng tên thực thể và gán nhầm hướng quan hệ luôn khác không. Không ai được phép lưu sổ cái công việc, công nợ tài chính, hợp đồng hay phân quyền bằng một lớp rút trích xác suất.
+2. **Rút trích không có lược đồ phá vỡ Tầng 2:** Nếu thả cho GraphRAG hay LightRAG tự sinh loại thực thể và loại cạnh không bị ràng buộc bởi Hệ khái niệm chuẩn, kho đồ thị sẽ nhanh chóng đầy rác chỉ sau vài tuần nạp tài liệu.
+3. **Thiếu quản trị thời gian ở các bản gốc:** Nếu chỉ cập nhật tăng dần mà không kiểm soát dấu mốc hiệu lực như kiến trúc của Zep, chính sách mới và chính sách hết hạn sẽ nằm song song trong cùng đồ thị.
+4. **Lãng phí chi phí với dữ liệu đã có cấu trúc:** Khi hệ thống vốn đã thu thập dữ liệu sạch qua biểu mẫu hay lệnh giao dịch chuẩn, đẩy ngược sang văn bản rồi chạy GraphRAG rút trích lại chỉ làm tăng chi phí mô hình ngôn ngữ và tự bơm thêm sai số.
+
+Kết luận thực hành rất dứt khoát. Với dữ liệu giao dịch và luật bất biến, kho lưu trữ gốc phải là cơ sở dữ liệu có cấu trúc chặt *(từ SQLite nhẹ đến Neo4j hay PostgreSQL)*. **GraphRAG chỉ nên đóng vai lớp chỉ mục đọc và khám phá phụ trợ** cho kho văn bản phi cấu trúc lớn *(báo cáo thị trường, kho phỏng vấn, bài nghiên cứu, văn bản quy chế thô)*, và phải chạy theo chế độ **dẫn đường bằng Hệ khái niệm chuẩn** kết hợp cập nhật tăng dần cùng dấu mốc thời gian.
 
 ### Lớp ngữ nghĩa đi cùng Lớp hành động có kiểm soát và giao thức công cụ hướng miền
 
@@ -251,7 +271,25 @@ Thử nghiệm đối chứng chạy trên **1.800 lượt** xuyên qua năm ng�
 
 ## Chương 4. Quy trình thiết kế sáu bước, ba quy mô áp dụng và mười hai luật bất biến
 
-Lý thuyết hay đến đâu cũng thành giấy lộn nếu sáng thứ Hai vào phòng họp, bạn vẫn chưa biết bắt đầu vẽ dòng đầu tiên từ đâu. Phần này chuyển toàn bộ nền tảng của **Khung Kiến trúc Miền Tứ Tầng** thành lộ trình thực hành sáu bước, bảng điều chỉnh cho ba quy mô đội ngũ và mười hai luật bất biến để thẩm định mọi bản đặc tả miền trước khi viết mã.
+Lý thuyết hay đến đâu cũng thành giấy lộn nếu sáng thứ Hai vào phòng họp, bạn vẫn chưa biết bắt đầu vẽ dòng đầu tiên từ đâu. Trước khi đi vào quy trình sáu bước, có một lăng kính thực dụng giúp neo chặt toàn bộ bốn tầng kiến trúc vào nhu cầu sử dụng của con người, kèm theo những giới hạn cần tỉnh táo nhận diện.
+
+### Lăng kính biến đổi thông tin, bộ ba Ca sử dụng – chuỗi năm yếu tố – Đầu vào, Xử lý, Đầu ra và những điểm mù cần tránh
+
+Nhìn từ góc độ dòng chảy dữ liệu, phần lớn thao tác của con người với phần mềm và tác nhân trí tuệ nhân tạo có thể quy về **ba hoạt động cơ bản**: **nạp thông tin mới vào hệ thống**, **truy xuất và tổng hợp thông tin**, hoặc **biến đổi dữ liệu sang trạng thái mới**. Giả định lấy sự biến đổi thông tin làm trung tâm này mang lại một phép thử cắt bỏ phần thừa rất sắc: bất kỳ loại thực thể nào ở Tầng 2 hay cạnh nối nào ở Tầng 3 không tham gia vào ít nhất một luồng nạp, truy xuất hay biến đổi thông tin phục vụ người dùng đều có nguy cơ trở thành kiến trúc thừa.
+
+Để quan sát dòng chảy thông tin từ vĩ mô xuống vi mô, đội thiết kế có thể ghép ba công cụ kinh điển thành một bản phác thảo siêu nhẹ gói trong một trang:
+- **Biểu đồ Ca sử dụng** *(Use Case Diagram, Ivar Jacobson, 1992)* chỉ rõ người dùng ở **Vai trò** nào tương tác với hệ thống để đạt mục tiêu thông tin gì, nối thẳng sang lớp Vai trò ở Tầng 2.
+- **Khung chuỗi thông tin năm yếu tố** *(Suppliers – Inputs – Process – Outputs – Customers)* vẽ đường đi của thông tin xuyên phòng ban từ Nhà cung cấp, Đầu vào, Quy trình, Đầu ra tới Người thụ hưởng, giúp nhìn ra vị trí đặt Ngữ cảnh tách biệt và Cổng giao tiếp.
+- **Mô hình Đầu vào – Xử lý – Đầu ra** *(Input – Process – Output)* kết hợp tư duy **Sơ đồ luồng dữ liệu** *(Tom DeMarco, 1979; Edward Yourdon, 1989)* mổ xẻ từng bước tương tác để phân vai rạch ròi: đoạn xử lý nào giao cho mã nguồn tất định, đoạn nào giao cho mô hình ngôn ngữ lớn, đoạn nào buộc con người phê duyệt, và thao tác đó chạm vào nút, cạnh hay Lệnh nào.
+
+*Ví dụ ngắn trên luồng hoàn tiền:* Khách hàng nạp yêu cầu kèm ảnh minh chứng; nhân viên thẩm định truy xuất lịch sử đơn và đối chiếu chính sách; quản lý tài chính biến đổi trạng thái sang chấp thuận hoặc từ chối. Ở bước thẩm định, mã nguồn tất định kiểm tra hạn 14 ngày theo nguyên tắc thế giới đóng, mô hình ngôn ngữ tóm tắt lý do thành bản nháp, còn con người kiểm chứng và ký duyệt để tạo nút Đề xuất hoàn tiền nối vào Đơn hàng.
+
+**Coi giả định "biến đổi thông tin" là toàn bộ bản chất của phần mềm sẽ đẩy đội ngũ vào ba điểm mù lớn:**
+1. **Bỏ sót chiều Cam kết và trách nhiệm pháp lý:** Trong công trình kinh điển *Understanding Computers and Cognition* *(1986)*, Terry Winograd và Fernando Flores chứng minh nhiều hành động trên phần mềm không chỉ là đổi giá trị dữ liệu mà là **hành vi ngôn ngữ tạo cam kết xã hội và pháp lý** *(như ký duyệt chi tiền, chốt hợp đồng, cấp quyền)*. Nhìn thuần bằng luồng thông tin rất dễ quên luật tách quyền đề xuất với phê duyệt và điều kiện từ chối của Thiết kế hướng miền.
+2. **Bỏ sót tác động ra thế giới thực không thể đảo ngược:** Khi tác nhân gửi thư điện tử ra ngoài, chuyển tiền hay thay đổi cấu hình mạng hạ tầng, hành động đó tạo hậu quả bên ngoài hệ thống, đòi hỏi chống chạy lặp giao dịch và cổng xác nhận con người thay vì chỉ mô tả như một bước xử lý dữ liệu nội bộ.
+3. **Bỏ sót tương tác khám phá phi tuyến và nguy cơ tái sinh quy trình thác nước nặng nề:** Công việc sáng tạo và ghi chú ở Nấc 0 và Nấc 1 không chạy theo đường ống tuyến tính kiểu dây chuyền nhà máy. Lịch sử ngành phần mềm thập niên 1980 đến 2000 cũng cho thấy việc vẽ quá nhiều sơ đồ Ca sử dụng và luồng dữ liệu nhiều tầng trước khi lập trình dễ dẫn tới tê liệt phân tích mà vẫn thiếu khái niệm Cụm dữ liệu nhất quán hay ranh giới Thế giới mở và đóng.
+
+Bộ ba Ca sử dụng, chuỗi năm yếu tố và Đầu vào – Xử lý – Đầu ra chỉ nên dùng ở **dạng siêu nhẹ một trang** để kiểm chứng tính hữu dụng của mô hình miền, và luôn đặt song hành cùng lăng kính **Cam kết và bất biến** *(Tầng 4)* lẫn **Chuẩn hóa dần** *(Chương 2)*.
 
 ### Quy trình sáu bước từ tri thức mờ tới đặc tả kỹ thuật
 
@@ -259,9 +297,9 @@ Lý thuyết hay đến đâu cũng thành giấy lộn nếu sáng thứ Hai v�
 
 Trước khi vẽ bất kỳ sơ đồ thực thể nào, bạn cần làm ba việc ngắn. Chọn đúng một trong ba hồ sơ quy mô ở phần sau *(Cá nhân, Nhóm nhỏ từ hai đến mười lăm người hoặc Doanh nghiệp trên mười lăm người)*. Viết song song hai danh sách **Trong phạm vi** và **Ngoài phạm vi**, chẳng hạn đợt này chỉ làm vòng đời duyệt đơn khiếu nại và bỏ qua hạch toán thuế. Cuối cùng, rà bằng bộ lọc Không cần trí tuệ nhân tạo. Việc nào xử lý sạch bằng quy tắc tất định hoặc truy vấn chuẩn thì giao hẳn cho mã nguồn.
 
-#### Bước 2, Kéo tri thức ngầm ra dòng thời gian sự kiện
+#### Bước 2, Khảo sát dòng chảy thông tin và kéo tri thức ngầm ra ánh sáng
 
-Đọc toàn bộ hồ sơ khảo sát nhu cầu người dùng và văn bản quy định hiện hành. Sau đó mở một buổi **Bão sự kiện** ngắn *(Brandolini)* với những người làm trực tiếp hằng ngày. Cả nhóm xếp theo trục thời gian các sự kiện thật sự diễn ra *(khách gửi yêu cầu hoàn tiền, bộ phận kiểm tra đối chiếu hóa đơn, kho xác nhận nhận lại hàng, kế toán phát lệnh chuyển tiền)*. Đánh dấu ngay ba điểm nóng trên bảng: những ngoại lệ hay gặp, những từ mà hai người hiểu khác nhau và những điểm bắt buộc có người ký duyệt.
+Đọc toàn bộ hồ sơ khảo sát nhu cầu người dùng và văn bản quy định hiện hành. Vẽ nhanh trong một trang bản phác thảo **Ca sử dụng**, **chuỗi thông tin năm yếu tố** và **Đầu vào – Xử lý – Đầu ra** cho các luồng chính để biết người dùng đang nạp, truy xuất hay biến đổi thông tin nào. Song song đó, dùng **Bão sự kiện** *(Brandolini)* cho quy trình nghiệp vụ động, hoặc dùng **Phân tích chủ đề** *(Braun và Clarke, 2006; Sharma và cộng sự, 2025)* nếu đầu vào là kho phỏng vấn và dữ liệu định tính rời rạc, qua đó đánh dấu đầy đủ ngoại lệ đời thực, từ dễ hiểu nhầm và điểm cam kết cần người ký duyệt.
 
 #### Bước 3, Chốt từ điển có cột cấm dùng nhầm và phân bốn tầng
 
@@ -393,17 +431,25 @@ Giải pháp theo Đồ thị có dấu mốc thời gian hai chiều *(Rasmusse
 
 1. Almeida, J. P. A., Guizzardi, G., Sales, T. P., và Fonseca, C. M. (2026). *gUFO: A Gentle Foundational Ontology for Semantic Web Knowledge Graphs*. Bản tiền ấn phẩm `arXiv:2603.20948`.
 2. Brandolini, A. *Introducing EventStorming: An act of deliberate collective learning*. Leanpub.
-3. Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., Metropolitansky, D., Ness, R. O., và Larson, J. (2024). *From Local to Global: A GraphRAG Approach to Query-Focused Summarization*. Viện Nghiên cứu Microsoft, bản tiền ấn phẩm `arXiv:2404.16130`.
-4. Evans, E. (2003). *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley.
-5. Garcez, A. d'Avila, và Lamb, L. C. (2023). *Neurosymbolic AI: The 3rd Wave*. Artificial Intelligence Review.
-6. Gruber, T. R. (1993). *A Translation Approach to Portable Ontology Specifications*. Knowledge Acquisition, 5(2), 199–220.
-7. Hogan, A., Blomqvist, E., Cochez, M., d'Amato, C., de Melo, G., Gutierrez, C., Labra Gayo, J. E., Kirrane, S., Neumaier, S., Polleres, A., Navigli, R., Ngonga Ngomo, A.-C., Rashid, S. M., Rula, A., Schmelzeisen, L., Sequeda, J., Staab, S., và Zimmermann, A. (2021). *Knowledge Graphs*. ACM Computing Surveys, bản tiền ấn phẩm `arXiv:2003.02320`.
-8. Mohsenimofidi, S., Galster, M., Treude, C., và Baltes, S. (2025). *Context Engineering for AI Agents in Open-Source Software*. Trình bày tại Hội nghị *Mining Software Repositories (MSR 2026)*, bản tiền ấn phẩm `arXiv:2510.21413`.
-9. Nonaka, I., và Takeuchi, H. (1995). *The Knowledge-Creating Company: How Japanese Companies Create the Dynamics of Innovation*. Oxford University Press.
-10. Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J., và Chalef, D. (2025). *Zep: A Temporal Knowledge Graph Architecture for Agent Memory*. Bản tiền ấn phẩm `arXiv:2501.13956`.
-11. Shipman, F. M., và Marshall, C. C. (1999). *Formality Considered Harmful: Experiences, Emerging Themes, and Directions on the Use of Formal Representations in Interactive Systems*. Computer Supported Cooperative Work, 8(4), 333–352.
-12. Tổ chức Chuẩn mực Web Toàn cầu (2012). *OWL 2 Web Ontology Language Primer (Second Edition)*. Khuyến nghị chuẩn chính thức, ngày 11 tháng 12 năm 2012.
-13. Tổ chức Chuẩn mực Web Toàn cầu (2017). *Shapes Constraint Language (SHACL)*. Khuyến nghị chuẩn chính thức, ngày 20 tháng 7 năm 2017.
-14. Tuan, T. L., và Sanyal, A. (2026). *Ontology-Constrained Neural Reasoning in Enterprise Agentic Systems: A Neurosymbolic Architecture for Domain-Grounded AI Agents*. Bản tiền ấn phẩm `arXiv:2604.00555`.
-15. Vernon, V. (2013). *Implementing Domain-Driven Design*. Addison-Wesley.
-16. Vijay, D., và Ethiraj, V. (2025). *Graph-Symbolic Policy Enforcement and Control (G-SPEC): A Neuro-Symbolic Framework for Safe Agentic AI in 5G Autonomous Networks*. Bản tiền ấn phẩm `arXiv:2512.20275`.
+3. Braun, V., và Clarke, V. (2006). *Using thematic analysis in psychology*. Qualitative Research in Psychology, 3(2), 77–101.
+4. DeMarco, T. (1979). *Structured Analysis and System Specification*. Prentice Hall.
+5. Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., Metropolitansky, D., Ness, R. O., và Larson, J. (2024). *From Local to Global: A GraphRAG Approach to Query-Focused Summarization*. Viện Nghiên cứu Microsoft, bản tiền ấn phẩm `arXiv:2404.16130`.
+6. Evans, E. (2003). *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley.
+7. Garcez, A. d'Avila, và Lamb, L. C. (2023). *Neurosymbolic AI: The 3rd Wave*. Artificial Intelligence Review.
+8. Gruber, T. R. (1993). *A Translation Approach to Portable Ontology Specifications*. Knowledge Acquisition, 5(2), 199–220.
+9. Guo, Z., Xia, L., Yu, Y., Ao, T., và Huang, C. (2024). *LightRAG: Simple and Fast Retrieval-Augmented Generation*. Đại học Hồng Kông, bản tiền ấn phẩm `arXiv:2410.05779`.
+10. Hogan, A., Blomqvist, E., Cochez, M., d'Amato, C., de Melo, G., Gutierrez, C., Labra Gayo, J. E., Kirrane, S., Neumaier, S., Polleres, A., Navigli, R., Ngonga Ngomo, A.-C., Rashid, S. M., Rula, A., Schmelzeisen, L., Sequeda, J., Staab, S., và Zimmermann, A. (2021). *Knowledge Graphs*. ACM Computing Surveys, bản tiền ấn phẩm `arXiv:2003.02320`.
+11. Jacobson, I. (1992). *Object-Oriented Software Engineering: A Use Case Driven Approach*. Addison-Wesley.
+12. Mohsenimofidi, S., Galster, M., Treude, C., và Baltes, S. (2025). *Context Engineering for AI Agents in Open-Source Software*. Trình bày tại Hội nghị *Mining Software Repositories (MSR 2026)*, bản tiền ấn phẩm `arXiv:2510.21413`.
+13. Nonaka, I., và Takeuchi, H. (1995). *The Knowledge-Creating Company: How Japanese Companies Create the Dynamics of Innovation*. Oxford University Press.
+14. Peng, B., Zhu, Y., Liu, Y., Bo, X., Shi, H., Hong, C., Zhang, Y., và Tang, S. (2024). *Graph Retrieval-Augmented Generation: A Survey*. Bản tiền ấn phẩm `arXiv:2408.08921`.
+15. Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J., và Chalef, D. (2025). *Zep: A Temporal Knowledge Graph Architecture for Agent Memory*. Bản tiền ấn phẩm `arXiv:2501.13956`.
+16. Sharma, A., Cochrane, K., và Wallace, J. R. (2025). *DeTAILS: Deep Thematic Analysis with Iterative LLM Support*. Đại học Waterloo, bản tiền ấn phẩm `arXiv:2510.17575`.
+17. Shipman, F. M., và Marshall, C. C. (1999). *Formality Considered Harmful: Experiences, Emerging Themes, and Directions on the Use of Formal Representations in Interactive Systems*. Computer Supported Cooperative Work, 8(4), 333–352.
+18. Tổ chức Chuẩn mực Web Toàn cầu (2012). *OWL 2 Web Ontology Language Primer (Second Edition)*. Khuyến nghị chuẩn chính thức, ngày 11 tháng 12 năm 2012.
+19. Tổ chức Chuẩn mực Web Toàn cầu (2017). *Shapes Constraint Language (SHACL)*. Khuyến nghị chuẩn chính thức, ngày 20 tháng 7 năm 2017.
+20. Tuan, T. L., và Sanyal, A. (2026). *Ontology-Constrained Neural Reasoning in Enterprise Agentic Systems: A Neurosymbolic Architecture for Domain-Grounded AI Agents*. Bản tiền ấn phẩm `arXiv:2604.00555`.
+21. Vernon, V. (2013). *Implementing Domain-Driven Design*. Addison-Wesley.
+22. Vijay, D., và Ethiraj, V. (2025). *Graph-Symbolic Policy Enforcement and Control (G-SPEC): A Neuro-Symbolic Framework for Safe Agentic AI in 5G Autonomous Networks*. Bản tiền ấn phẩm `arXiv:2512.20275`.
+23. Winograd, T., và Flores, F. (1986). *Understanding Computers and Cognition: A New Foundation for Design*. Ablex Publishing.
+24. Yourdon, E. (1989). *Modern Structured Analysis*. Prentice Hall.
